@@ -929,7 +929,11 @@ boolean_t sccp_pbx_channel_allocate(constChannelPtr channel, const void * ids, c
 		pbx_log(LOG_ERROR, "%s: Unable to allocate asterisk channel on line %s\n", c->designator, l->name);
 		goto error_exit;
 	}
+#if 0
+	/* Do not set the channel name again; this is an identical name as is passed into ast_request,
+	 * and triggers an assertion if Asterisk is compiled in devmode. */
 	iPbx.setChannelName(c, c->designator);
+#endif
 
 	// \todo: Bridge?
 	// \todo: Transfer?
